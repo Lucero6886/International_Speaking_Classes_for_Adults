@@ -3,140 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ELS Speaking · Adults B1-B2 · Online Privacy and Digital Well-being</title>
-<style>
-  :root{
-    --primary:#2563eb; --primary-hover:#1d4ed8; --secondary:#0ea5e9;
-    --success:#16a34a; --warning:#ea580c; --accent:#7c3aed;
-    --bg:#f8fafc; --card-bg:#ffffff; --text-main:#1e293b; --text-muted:#64748b;
-    --border:#e2e8f0; --radius:14px;
-    --shadow-sm:0 1px 2px 0 rgb(0 0 0 / .05);
-    --shadow-md:0 4px 6px -1px rgb(0 0 0 / .1),0 2px 4px -2px rgb(0 0 0 / .1);
-    --shadow-lg:0 10px 15px -3px rgb(0 0 0 / .1),0 4px 6px -4px rgb(0 0 0 / .1);
-    --font:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:var(--font);background:var(--bg);color:var(--text-main);line-height:1.6;padding-bottom:90px}
-  #progress-container{position:fixed;top:0;left:0;width:100%;height:6px;background:var(--border);z-index:1000}
-  #progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--secondary),var(--primary));transition:width .4s cubic-bezier(.4,0,.2,1)}
-  .container{max-width:900px;margin:0 auto;padding:40px 20px}
-
-  .hero{text-align:center;margin-bottom:36px;background:linear-gradient(135deg,#1e293b,#334155);color:#fff;padding:48px 28px;border-radius:var(--radius);box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.1) 0%,transparent 60%)}
-  .hero *{position:relative;z-index:1}
-  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
-  .badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:20px;font-size:.8rem;font-weight:600;letter-spacing:.02em}
-  .hero h1{font-size:2.4rem;margin-bottom:10px;letter-spacing:-.02em;line-height:1.15}
-  .hero .sub{font-size:1.1rem;color:#cbd5e1;margin-bottom:24px}
-  .objectives-card{background:rgba(255,255,255,.08);backdrop-filter:blur(8px);padding:22px 24px;border-radius:var(--radius);text-align:left;border:1px solid rgba(255,255,255,.15)}
-  .objectives-card h3{color:#f8fafc;margin-bottom:14px;font-size:1.1rem;display:flex;align-items:center;gap:8px}
-  .objectives-card ul{list-style:none}
-  .objectives-card li{margin-bottom:9px;font-size:1.02rem;display:flex;gap:10px;color:#f1f5f9}
-  .objectives-card li span{color:var(--secondary);font-weight:700}
-
-  .section{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:26px;margin-bottom:24px;box-shadow:var(--shadow-sm)}
-  .section-header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:8px;padding-bottom:16px;border-bottom:2px solid var(--bg)}
-  .section-header h2{font-size:1.5rem;color:var(--text-main);letter-spacing:-.01em}
-  .mark{display:flex;align-items:center;gap:7px;font-size:.85rem;color:var(--text-muted);cursor:pointer;user-select:none;white-space:nowrap}
-  .mark input{width:17px;height:17px;accent-color:var(--success);cursor:pointer}
-  .intro{color:var(--text-muted);margin:14px 0 20px;font-size:.98rem}
-  .teacher-note{background:#eff6ff;border-left:4px solid var(--primary);border-radius:8px;padding:12px 16px;margin:16px 0;font-size:.9rem;color:#334155}
-  .teacher-note b{color:var(--primary)}
-
-  .reveal-card{border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:12px;cursor:pointer;transition:.2s;background:#fff}
-  .reveal-card:hover{border-color:var(--primary);box-shadow:var(--shadow-md);transform:translateY(-1px)}
-  .reveal-card .q{font-weight:600;display:flex;gap:10px;align-items:flex-start}
-  .reveal-card .q .em{font-size:1.3rem;line-height:1.3}
-  .answer{max-height:0;overflow:hidden;transition:max-height .35s ease,margin .35s ease,padding .35s ease;color:var(--text-muted)}
-  .reveal-card.open .answer{max-height:600px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--border)}
-  .tag{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:12px;text-transform:uppercase;letter-spacing:.04em}
-  .tag.easy{background:#dcfce7;color:#166534}.tag.medium{background:#fef3c7;color:#92400e}.tag.opinion{background:#ede9fe;color:#5b21b6}
-
-  .vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-  .vocab{border:1px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:.2s;background:#fff}
-  .vocab:hover{border-color:var(--secondary);box-shadow:var(--shadow-md)}
-  .vocab .top{display:flex;justify-content:space-between;align-items:center}
-  .vocab .word{font-weight:700;font-size:1.1rem;color:var(--primary)}
-  .vocab .pos{font-size:.72rem;color:var(--text-muted);font-style:italic}
-  .vocab .audio{background:var(--bg);border:1px solid var(--border);border-radius:50%;width:30px;height:30px;font-size:.9rem;cursor:pointer;display:grid;place-items:center}
-  .vocab .def{font-size:.9rem;color:var(--text-main);margin-top:6px}
-  .vocab .ex{max-height:0;overflow:hidden;transition:max-height .3s ease,margin .3s;font-size:.9rem;color:var(--text-muted);font-style:italic}
-  .vocab.open .ex{max-height:120px;margin-top:8px}
-
-  .q-idea{background:#f0fdf4;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:.9rem}
-  .q-idea b{color:var(--success)}
-  .samples{margin-top:10px;display:flex;flex-direction:column;gap:8px}
-  .sample-btn{align-self:flex-start;background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:6px 15px;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--primary);transition:.2s}
-  .sample-btn:hover{background:var(--primary);color:#fff}
-  .sample-text{display:none;background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:.92rem;color:var(--text-main)}
-  .sample-text.show{display:block}
-  .sample-text .lvl{font-size:.7rem;font-weight:700;color:var(--secondary);text-transform:uppercase}
-
-  .roleplay{border:2px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px;background:linear-gradient(135deg,#fff,#f8fafc)}
-  .roleplay h3{color:var(--warning);margin-bottom:8px;font-size:1.15rem}
-  .roleplay .roles{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
-  .role-pill{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:6px 14px;border-radius:20px;font-size:.85rem;font-weight:600}
-  .hints{margin-top:12px}
-  .hint-toggle{background:var(--warning);color:#fff;border:none;border-radius:20px;padding:8px 18px;font-weight:600;cursor:pointer;font-size:.85rem}
-  .hint-box{display:none;margin-top:12px;background:#fffbeb;border:1px dashed #fbbf24;border-radius:8px;padding:14px}
-  .hint-box.show{display:block}
-  .hint-box li{margin-left:18px;margin-bottom:5px;font-size:.9rem}
-
-  .flash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-  .flash{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border-radius:12px;padding:20px 16px;min-height:96px;display:grid;place-items:center;text-align:center;cursor:pointer;font-weight:600;font-size:1.05rem;box-shadow:var(--shadow-sm);transition:transform .25s;perspective:600px}
-  .flash:hover{transform:scale(1.03)}
-  .flash .back{display:none;font-size:.9rem;font-weight:400;font-style:italic}
-  .flash.flip .front{display:none}.flash.flip .back{display:block}
-
-  .match-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  @media(max-width:640px){.match-wrap{grid-template-columns:1fr}}
-  .match-col h4{font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:10px}
-  .match-item{border:2px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font-size:.92rem;transition:.15s;background:#fff}
-  .match-item:hover{border-color:var(--primary)}
-  .match-item.selected{border-color:var(--primary);background:#eff6ff}
-  .match-item.done{border-color:var(--success);background:#f0fdf4;cursor:default;opacity:.7}
-  #match-feedback{margin-top:14px;font-weight:600;text-align:center;min-height:24px}
-
-  .reflect label{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;cursor:pointer;transition:.15s}
-  .reflect label:hover{background:var(--bg)}
-  .reflect input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
-  .rating{margin-left:auto;display:flex;gap:4px}
-  .star{font-size:1.2rem;cursor:pointer;filter:grayscale(1);opacity:.5;transition:.15s}
-  .star.on{filter:none;opacity:1}
-
-  .tracker-list{list-style:none}
-  .tracker-list li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--bg);font-size:.98rem}
-  .tracker-list input{width:19px;height:19px;accent-color:var(--success)}
-  .complete-banner{text-align:center;padding:30px;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-radius:var(--radius);border:1px solid #bbf7d0;margin-top:8px}
-  .complete-banner h2{color:var(--success);font-size:1.6rem}
-
-  footer{text-align:center;margin-top:44px;padding-top:22px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.9rem;display:flex;flex-direction:column;gap:5px}
-  footer .cc{font-weight:700;color:var(--primary)}
-  .fab{position:fixed;bottom:20px;right:20px;background:var(--primary);color:#fff;border:none;border-radius:30px;padding:12px 20px;font-weight:600;box-shadow:var(--shadow-lg);cursor:pointer;z-index:1000;font-size:.9rem}
-  @media(max-width:640px){.hero h1{font-size:1.8rem}.section-header h2{font-size:1.25rem}}
-</style>
+<title>ELS Speaking · Adults A2+ · Making Plans with Friends</title>
+<link rel="stylesheet" href="../assets/adults-2a1e6471a8.css">
+<link rel="stylesheet" id="els-boost" href="../assets/els-boost.css">
+<link rel="stylesheet" id="els-brand" href="../assets/els-brand.css">
+<link rel="stylesheet" href="../assets/lesson-practice.css">
 </head>
 <body>
 <div id="progress-container"><div id="progress-bar"></div></div>
 <div class="container">
+<div id="els-brandbar"><img src="../assets/lesson-logo.jpg" alt="Lucero's English System — Friendly, Effective, International"></div>
 
   <!-- HERO -->
   <div class="hero">
     <div class="badges">
       <span class="badge">👤 Adults 18+</span>
-      <span class="badge">🎯 CEFR B1-B2</span>
+      <span class="badge">🎯 CEFR A2+</span>
       <span class="badge">⏱️ 60 min</span>
       <span class="badge">💻 Zoom</span>
-      <span class="badge">🗣️ Function: Discussing & Debating</span>
+      <span class="badge">🗣️ Function: Making Plans</span>
     </div>
-    <h1>🔒 Online Privacy &amp; Digital Well-being</h1>
-    <p class="sub">Module 4 - Week 46 - Opinions, Collaboration, and Modern Life</p>
+    <h1>📅 Making Plans with Friends</h1>
+    <p class="sub">Module 2 · Week 17 — Functional English for Real Life</p>
     <div class="objectives-card">
       <h3>🎯 Today you will be able to…</h3>
       <ul>
-        <li><span>1.</span> Discuss the trade-offs between convenience and privacy when using apps and social media.</li>
-        <li><span>2.</span> Use opinion, agreement, and polite disagreement language to debate digital habits and screen time.</li>
-        <li><span>3.</span> Describe personal strategies for protecting privacy and maintaining digital well-being.</li>
+        <li><span>1.</span> Suggest a plan to a friend using natural phrases like "How about…?" or "Are you free…?"</li>
+        <li><span>2.</span> Arrange the time, place, and details of a meetup and check that a friend is available.</li>
+        <li><span>3.</span> Confirm, reschedule, or politely cancel plans without causing confusion or upset.</li>
       </ul>
     </div>
   </div>
@@ -148,27 +42,27 @@
       <label class="mark"><input type="checkbox" class="tracker" onchange="updateProgress()"> Mark done</label>
     </div>
     <p class="intro">Answer out loud first. Then click a card to compare with an example answer.</p>
-    <div class="teacher-note">👩‍🏫 <b>Teacher note:</b> Keep it light and personal. Nominate a student, then open one breakout pair to compare habits.</div>
+    <div class="teacher-note">👩‍🏫 <b>Teacher note:</b> Keep it light and fast. Nominate a student for each card, then let one pair mirror the exchange in a breakout room.</div>
 
     <div class="reveal-card" onclick="toggle(this)">
-      <div class="q"><span class="em">📵</span><div>How do you feel when you don't have your phone with you for a few hours?</div></div>
-      <div class="answer">"Honestly, I feel a bit anxious at first, but after a while I actually relax."</div>
+      <div class="q"><span class="em">📱</span><div>How do you usually contact friends to make plans?</div></div>
+      <div class="answer">"I usually message my friends on Zalo to see if they're free."</div>
     </div>
     <div class="reveal-card" onclick="toggle(this)">
-      <div class="q"><span class="em">🔍</span><div>What is one app on your phone that knows a lot about you?</div></div>
-      <div class="answer">"My food delivery app knows my address, my favourite dishes, and even what time I usually order."</div>
+      <div class="q"><span class="em">☕</span><div>What's your favourite thing to do when you meet friends?</div></div>
+      <div class="answer">"I love going for coffee and just chatting for a couple of hours."</div>
     </div>
     <div class="reveal-card" onclick="toggle(this)">
-      <div class="q"><span class="em">🛑</span><div>Have you ever stopped using an app because you were worried about your privacy?</div></div>
-      <div class="answer">"Yes, I deleted a quiz app after it asked for access to all my photos."</div>
+      <div class="q"><span class="em">🗓️</span><div>Do you prefer to plan things early, or decide at the last minute?</div></div>
+      <div class="answer">"I prefer to plan early so I don't forget or double-book myself."</div>
     </div>
     <div class="reveal-card" onclick="toggle(this)">
-      <div class="q"><span class="em">😴</span><div>Does checking your phone before bed affect your sleep?</div></div>
-      <div class="answer">"Yes, if I scroll for too long, it takes me much longer to fall asleep."</div>
+      <div class="q"><span class="em">😅</span><div>Have you ever been late or forgotten a plan with a friend?</div></div>
+      <div class="answer">"Yes, once I forgot a lunch date and my friend waited thirty minutes!"</div>
     </div>
     <div class="reveal-card" onclick="toggle(this)">
-      <div class="q"><span class="em">🔐</span><div>What is one simple thing everyone should do to stay safe online?</div></div>
-      <div class="answer">"Everyone should use a strong, different password for every important account."</div>
+      <div class="q"><span class="em">🎉</span><div>What's a fun activity you'd like to plan with friends soon?</div></div>
+      <div class="answer">"I'd like to plan a weekend trip to the beach near Da Nang."</div>
     </div>
   </section>
 
@@ -178,18 +72,18 @@
       <h2>2. Vocabulary 📖</h2>
       <label class="mark"><input type="checkbox" class="tracker" onchange="updateProgress()"> Mark done</label>
     </div>
-    <p class="intro">10 useful words &amp; phrases about privacy and digital well-being. Click a card to see an example sentence. (🔊 = say it twice for the class.)</p>
+    <p class="intro">10 useful words &amp; phrases for making plans. Click a card to see an example sentence. (🔊 = say it twice for the class.)</p>
     <div class="vocab-grid">
-      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">data privacy</span><button class="audio" onclick="say('data privacy',event)">🔊</button></div><div class="pos">noun phrase</div><div class="def">Protecting personal information from being accessed or shared without permission.</div><div class="ex">"I read the app's data privacy policy before signing up."</div></div>
-      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">terms and conditions</span><button class="audio" onclick="say('terms and conditions',event)">🔊</button></div><div class="pos">phrase</div><div class="def">The rules you agree to follow when you use a service or app.</div><div class="ex">"Hardly anyone actually reads the terms and conditions before clicking 'agree'."</div></div>
-      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">screen time</span><button class="audio" onclick="say('screen time',event)">🔊</button></div><div class="pos">noun</div><div class="def">The amount of time you spend using a phone, tablet, or computer.</div><div class="ex">"My screen time went up a lot while I was working from home."</div></div>
-      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">targeted ads</span><button class="audio" onclick="say('targeted ads',event)">🔊</button></div><div class="pos">noun phrase</div><div class="def">Advertisements chosen for you based on your online behaviour.</div><div class="ex">"I saw targeted ads for shoes right after I searched for them."</div></div>
-      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">two-factor authentication</span><button class="audio" onclick="say('two-factor authentication',event)">🔊</button></div><div class="pos">noun phrase</div><div class="def">An extra security step that confirms your identity with a code.</div><div class="ex">"I turned on two-factor authentication to protect my banking app."</div></div>
-      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">digital detox</span><button class="audio" onclick="say('digital detox',event)">🔊</button></div><div class="pos">noun</div><div class="def">A period of time when someone avoids using electronic devices.</div><div class="ex">"We went on a digital detox during our trip to Hoi An."</div></div>
-      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">cyberbullying</span><button class="audio" onclick="say('cyberbullying',event)">🔊</button></div><div class="pos">noun</div><div class="def">Using the internet to hurt, threaten, or embarrass someone.</div><div class="ex">"Schools are teaching students how to report cyberbullying."</div></div>
-      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">data breach</span><button class="audio" onclick="say('data breach',event)">🔊</button></div><div class="pos">noun</div><div class="def">An incident where private information is stolen or leaked.</div><div class="ex">"The company informed users after a data breach exposed their emails."</div></div>
-      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">addictive</span><button class="audio" onclick="say('addictive',event)">🔊</button></div><div class="pos">adjective</div><div class="def">Making you want to keep using something, hard to stop.</div><div class="ex">"Short videos are designed to be addictive."</div></div>
-      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">oversharing</span><button class="audio" onclick="say('oversharing',event)">🔊</button></div><div class="pos">noun</div><div class="def">Giving too much personal information publicly, especially online.</div><div class="ex">"Oversharing on social media can put your safety at risk."</div></div>
+      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">make plans</span><button type="button" class="audio" onclick="say('make plans',event)">🔊</button></div><div class="pos">phrase</div><div class="def">To decide together what you will do in the future.</div><div class="ex">"Let's make plans for Saturday — are you free?"</div></div>
+      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">hang out</span><button type="button" class="audio" onclick="say('hang out',event)">🔊</button></div><div class="pos">phrasal verb</div><div class="def">To spend relaxed, informal time with someone.</div><div class="ex">"We usually hang out at a coffee shop after work."</div></div>
+      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">available</span><button type="button" class="audio" onclick="say('available',event)">🔊</button></div><div class="pos">adjective</div><div class="def">Free; not busy at a certain time.</div><div class="ex">"Are you available on Saturday afternoon?"</div></div>
+      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">suggest</span><button type="button" class="audio" onclick="say('suggest',event)">🔊</button></div><div class="pos">verb</div><div class="def">To give an idea for someone else to think about.</div><div class="ex">"I suggest we meet at 7 pm near the lake."</div></div>
+      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">reschedule</span><button type="button" class="audio" onclick="say('reschedule',event)">🔊</button></div><div class="pos">verb</div><div class="def">To change the time or date of a plan.</div><div class="ex">"Can we reschedule our coffee to Friday instead?"</div></div>
+      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">confirm</span><button type="button" class="audio" onclick="say('confirm',event)">🔊</button></div><div class="pos">verb</div><div class="def">To say clearly that a plan is certain.</div><div class="ex">"I'll confirm the time with you tomorrow morning."</div></div>
+      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">cancel</span><button type="button" class="audio" onclick="say('cancel',event)">🔊</button></div><div class="pos">verb</div><div class="def">To say that a planned event will not happen.</div><div class="ex">"I'm sorry, I need to cancel our lunch on Tuesday."</div></div>
+      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">show up</span><button type="button" class="audio" onclick="say('show up',event)">🔊</button></div><div class="pos">phrasal verb</div><div class="def">To arrive at a place, especially for a plan or event.</div><div class="ex">"Everyone showed up right on time for the party."</div></div>
+      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">sounds good</span><button type="button" class="audio" onclick="say('sounds good',event)">🔊</button></div><div class="pos">expression</div><div class="def">A friendly, informal way to agree to a plan.</div><div class="ex">"Sounds good! See you at the cinema at 6."</div></div>
+      <div class="vocab" onclick="toggleVocab(this)"><div class="top"><span class="word">catch up</span><button type="button" class="audio" onclick="say('catch up',event)">🔊</button></div><div class="pos">phrasal verb</div><div class="def">To meet a friend and talk about recent news.</div><div class="ex">"It's been ages — let's catch up over dinner soon."</div></div>
     </div>
   </section>
 
@@ -199,8 +93,8 @@
       <h2>3. Speaking Practice 🗣️</h2>
       <label class="mark"><input type="checkbox" class="tracker" onchange="updateProgress()"> Mark done</label>
     </div>
-    <p class="intro">10 questions from easy → opinion. Try each one first, then open the <b>💡 Ideas</b> and <b>Sample answers</b>.</p>
-    <div class="teacher-note">👩‍🏫 <b>Teacher note:</b> Q1–3 quick fire whole-class. Q4–7 in breakout pairs. Q8–10 back as a group for a short debate.</div>
+    <p class="intro">20 questions from easy → opinion. Try each one first, then open the <b>💡 Ideas</b> and <b>Sample answers</b>.</p>
+    <div class="teacher-note">👩‍🏫 <b>Teacher note:</b> Q1–3 quick fire whole-class. Q4–7 in breakout pairs while practising real scheduling language. Q8–10 back as a group for short opinions.</div>
     <div id="questions"></div>
   </section>
 
@@ -213,42 +107,42 @@
     <p class="intro">Two real-life situations. Read your role, then act it out with a partner. Click <b>Show dialogue hints</b> if you need support.</p>
 
     <div class="roleplay">
-      <h3>🎬 Scenario 1 — Deciding whether to download a new app</h3>
-      <p>You and a friend want to download a new fitness app together, but it asks for access to your contacts, camera, and location all the time. Discuss whether to install it and find <b>a compromise</b>.</p>
+      <h3>🎬 Scenario 1 — Suggesting a weekend meetup</h3>
+      <p>You want to invite a friend to do something this weekend. Suggest an activity, agree on a time and place, and <b>confirm the plan</b> before you finish the call.</p>
       <div class="roles">
-        <span class="role-pill">👤 Student A — Wants the convenience</span>
-        <span class="role-pill">👤 Student B — Worried about privacy</span>
+        <span class="role-pill">👤 Student A — Suggests the plan</span>
+        <span class="role-pill">👤 Student B — Checks availability &amp; agrees</span>
       </div>
       <div class="hints">
-        <button class="hint-toggle" onclick="toggleHint(this)">Show dialogue hints 💬</button>
+        <button type="button" class="hint-toggle" onclick="toggleHint(this)">Show dialogue hints 💬</button>
         <div class="hint-box">
           <ul>
-            <li><b>A:</b> "Have you seen this app? It looks really useful for tracking our workouts together."</li>
-            <li><b>B:</b> "Maybe, but look — it wants access to our contacts, camera, and location all the time."</li>
-            <li><b>A:</b> "I know, but it would be so convenient. It could suggest routes and find friends nearby."</li>
-            <li><b>B:</b> "I'd rather keep some privacy. Could we only allow location access while we're using it?"</li>
-            <li><b>A:</b> "That's a fair compromise. Let's check the settings before we agree to anything."</li>
+            <li><b>A:</b> "Hey, are you free this Saturday? I was thinking we could ___."</li>
+            <li><b>B:</b> "Saturday could work. What time were you thinking?"</li>
+            <li><b>A:</b> "How about ___ o'clock at ___?"</li>
+            <li><b>B:</b> "Sounds good! Let's confirm on Friday, just in case."</li>
+            <li><b>A:</b> "Perfect, I'll text you to confirm. See you then!"</li>
           </ul>
         </div>
       </div>
     </div>
 
     <div class="roleplay">
-      <h3>🎬 Scenario 2 — Talking to a friend about their screen time</h3>
-      <p>Your friend spends too much time on their phone and seems stressed. Suggest a digital detox plan and discuss the pros and cons together for 4–5 turns.</p>
+      <h3>🎬 Scenario 2 — Rescheduling a plan</h3>
+      <p>You already had plans with a friend, but something came up and you can't make it. Apologise, explain briefly, and <b>agree on a new time</b> together.</p>
       <div class="roles">
-        <span class="role-pill">👤 Student A — Concerned friend</span>
-        <span class="role-pill">👤 Student B — Heavy phone user</span>
+        <span class="role-pill">👤 Student A — Needs to reschedule</span>
+        <span class="role-pill">👤 Student B — Understanding friend</span>
       </div>
       <div class="hints">
-        <button class="hint-toggle" onclick="toggleHint(this)">Show dialogue hints 💬</button>
+        <button type="button" class="hint-toggle" onclick="toggleHint(this)">Show dialogue hints 💬</button>
         <div class="hint-box">
           <ul>
-            <li><b>A:</b> "You seem really tired lately. How much time do you spend on your phone every day?"</li>
-            <li><b>B:</b> "Probably too much, honestly — maybe six or seven hours, mostly scrolling."</li>
-            <li><b>A:</b> "Have you thought about trying a digital detox, even just for a weekend?"</li>
-            <li><b>B:</b> "I've thought about it, but I'm worried I'll miss something important."</li>
-            <li><b>A:</b> "You could start small — no phone after 9 p.m., for example. Want to try it together?"</li>
+            <li><b>A:</b> "I'm really sorry, but I can't make it on ___ anymore. Something came up."</li>
+            <li><b>B:</b> "No worries! Do you want to reschedule?"</li>
+            <li><b>A:</b> "Yes, please. Are you available on ___ instead?"</li>
+            <li><b>B:</b> "That works for me. Let's say ___ o'clock at ___."</li>
+            <li><b>A:</b> "Great, thanks for understanding. I'll confirm the day before!"</li>
           </ul>
         </div>
       </div>
@@ -261,7 +155,7 @@
       <h2>5. Fluency Builder 🏗️</h2>
       <label class="mark"><input type="checkbox" class="tracker" onchange="updateProgress()"> Mark done</label>
     </div>
-    <p class="intro">Sentence starters for talking about privacy and digital habits. Click a card to see a full example, then make your own.</p>
+    <p class="intro">Sentence starters for suggesting, arranging, and confirming plans. Click a card to see a full example, then make your own.</p>
     <div class="flash-grid" id="flash-grid"></div>
   </section>
 
@@ -287,11 +181,11 @@
     </div>
     <p class="intro">Rate yourself honestly. This is just for you.</p>
     <div class="reflect">
-      <label>Did I express my opinion clearly about online privacy? <span class="rating" data-r></span></label>
-      <label>Did I use new vocabulary about digital well-being? <span class="rating" data-r></span></label>
-      <label>Did I give reasons and examples to support my ideas? <span class="rating" data-r></span></label>
-      <label>Did I politely agree or disagree with my partner? <span class="rating" data-r></span></label>
-      <label>Did I think about my own digital habits today? <span class="rating" data-r></span></label>
+      <label>Was I confident when I suggested a plan? <span class="rating" data-r></span></label>
+      <label>Did I use new vocabulary from today? <span class="rating" data-r></span></label>
+      <label>Could I confirm a time and place clearly? <span class="rating" data-r></span></label>
+      <label>Could I politely reschedule or cancel a plan? <span class="rating" data-r></span></label>
+      <label>Did I ask my partner questions back? <span class="rating" data-r></span></label>
     </div>
   </section>
 
@@ -299,9 +193,9 @@
   <section class="section">
     <div class="section-header"><h2>8. Session Complete 🎉</h2></div>
     <ul class="tracker-list">
-      <li><input type="checkbox" class="tracker" onchange="updateProgress()"> I talked about my own online privacy habits.</li>
-      <li><input type="checkbox" class="tracker" onchange="updateProgress()"> I learned and used new digital vocabulary.</li>
-      <li><input type="checkbox" class="tracker" onchange="updateProgress()"> I answered the speaking questions about privacy and well-being.</li>
+      <li><input type="checkbox" class="tracker" onchange="updateProgress()"> I suggested a plan out loud.</li>
+      <li><input type="checkbox" class="tracker" onchange="updateProgress()"> I learned and used new vocabulary.</li>
+      <li><input type="checkbox" class="tracker" onchange="updateProgress()"> I answered the speaking questions.</li>
       <li><input type="checkbox" class="tracker" onchange="updateProgress()"> I completed both role-plays.</li>
       <li><input type="checkbox" class="tracker" onchange="updateProgress()"> I finished the review game.</li>
     </ul>
@@ -312,80 +206,121 @@
   </section>
 
   <footer>
+<img class="els-foot-logo" src="../assets/lesson-logo.jpg" alt="Lucero's English System">
     <p class="cc">Copyright © ELS — English Lucero System</p>
-    <p>Biên soạn bởi Mr. Lucero - Adults B1-B2 - Online Privacy and Digital Well-being</p>
+    <p>Compiled by Mr. Lucero - Adults A2+ - Making Plans with Friends</p>
     <p style="font-size:.8rem;opacity:.8">For classroom use with ELS learners.</p>
   </footer>
 </div>
 
-<button class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+<button type="button" class="fab" onclick="window.scrollTo({top:0,behaviour:'smooth'})">↑ Top</button>
 
 <script>
 /* ---------- speaking questions data ---------- */
 const QUESTIONS=[
- {lvl:'easy',em:'📱',q:"How many hours a day do you usually spend on your phone?",
-  ideas:["rough number","which apps most","morning or night"],
-  a1:"I probably spend about four hours a day on my phone.",
-  a2:"I probably spend around four hours a day on my phone, mostly checking messages and social media. I use it the most in the evening, right before I go to sleep, which probably isn't a great habit."},
- {lvl:'easy',em:'🔐',q:"Do you usually read the privacy policy before you install a new app?",
-  ideas:["yes/no","why or why not","what you check instead"],
-  a1:"No, I don't. I usually just click 'agree' quickly.",
-  a2:"Honestly, I almost never read the privacy policy because it's too long and difficult to understand. I usually just check the app's rating and a few reviews before I install it."},
- {lvl:'easy',em:'🔑',q:"What do you do to keep your online accounts safe?",
-  ideas:["strong password","two-factor authentication","don't share password"],
-  a1:"I use a strong password and I don't share it with anyone.",
-  a2:"I try to use a strong, different password for every account, and I've turned on two-factor authentication for my email and banking apps. It takes a little extra time, but it makes me feel safer."},
- {lvl:'medium',em:'📸',q:"What kind of personal information do you feel comfortable sharing online, and what do you keep private?",
-  ideas:["photos","location","job or family details","give an example"],
-  a1:"I share photos of trips, but I don't share my address or phone number.",
-  a2:"I'm happy to share photos of my travels or my daily life with friends, but I never post my exact location, my phone number, or details about my family. I think it's important to keep some information just for people I trust."},
- {lvl:'medium',em:'🎯',q:"Have you ever noticed an app showing you ads for something you just talked about or searched for? How did it make you feel?",
-  ideas:["a real example","surprised, worried, or normal","targeted ads"],
-  a1:"Yes, once I searched for shoes and then saw shoe ads everywhere.",
-  a2:"Yes, this has happened to me a few times. Once I mentioned a new phone to a friend, and the next day I saw targeted ads for it on Facebook. It felt a bit strange, and honestly, a little worrying."},
- {lvl:'medium',em:'⏰',q:"How does too much screen time affect your sleep, mood, or work?",
-  ideas:["sleep","concentration","mood","give an example"],
-  a1:"When I use my phone too much at night, I sleep badly.",
-  a2:"When I spend too much time on my phone, especially late at night, I find it harder to fall asleep and I feel more tired the next day. It also makes it difficult to concentrate on my work in the morning."},
- {lvl:'medium',em:'🛡️',q:"What would you do if you found out your personal data had been leaked in a data breach?",
-  ideas:["change passwords","contact the company","check the bank","stay calm"],
-  a1:"I would change my password immediately.",
-  a2:"First, I would change my passwords right away, especially for my email and bank accounts. Then I would contact the company to find out exactly what information was leaked, and I'd keep an eye on my bank statements for a while, just in case."},
- {lvl:'opinion',em:'⚖️',q:"Is it worth giving up some privacy for the convenience of apps like Google Maps or food delivery services?",
-  ideas:["compare convenience vs privacy","'It depends…'","give an example","your own choice"],
-  a1:"I think it's okay because these apps really help me save time.",
-  a2:"I think it depends on the app. For something like Google Maps, I don't mind sharing my location because it saves me a lot of time and stress. But for less useful apps, I'd rather protect my privacy than get a small convenience."},
- {lvl:'opinion',em:'👨‍👩‍👧',q:"Should parents monitor their teenage children's social media accounts? Why or why not?",
-  ideas:["safety vs trust","agree/disagree","an example or experience","a compromise idea"],
-  a1:"I think parents should check a little, just to keep their children safe.",
-  a2:"I partly agree. On one hand, parents should protect their children from cyberbullying and dangerous strangers online. On the other hand, checking everything can feel like a lack of trust. I think a better solution is open conversation rather than secretly monitoring everything."},
- {lvl:'opinion',em:'🌐',q:"Do you think social media companies do enough to protect users' privacy? What could be improved?",
-  ideas:["yes/no + reason","give an example","one improvement","compare companies"],
-  a1:"No, I don't think they do enough. They should explain their rules more clearly.",
-  a2:"Honestly, I don't think most social media companies do enough. Their privacy policies are long and confusing, and data breaches still happen often. I think they should use simpler language, ask for real consent, and give users more control over their own data."}
+ {lvl:'easy',em:'📅',q:"How do you usually make plans with friends — by phone, text, or in person?",
+  ideas:["call / text / social media","who starts it","example app"],
+  a1:"I usually make plans by text message.",
+  a2:"I usually make plans with friends by text message, usually on Zalo. Sometimes we call if it's urgent. My best friend often starts the conversation first. It's quick and easy for everyone to check the message."},
+ {lvl:'easy',em:'☕',q:"What do you like to do when you hang out with friends?",
+  ideas:["coffee / food / movies","how often","who with"],
+  a1:"I like to have coffee and chat with my friends.",
+  a2:"When I hang out with friends, I usually go for coffee or try a new restaurant. Sometimes we watch a movie together. We usually meet up once or twice a month. I really enjoy just talking and relaxing with them."},
+ {lvl:'easy',em:'🕐',q:"What time of day are you usually free to meet friends?",
+  ideas:["morning / evening / weekend","work schedule","reason"],
+  a1:"I'm usually free in the evening after work.",
+  a2:"I'm usually free in the evening after work, around 7 pm. On weekends I'm also available in the afternoon. During the week I'm quite busy with my job, so evenings work best for me. I try to keep Friday nights free for friends."},
+ {lvl:'medium',em:'📱',q:"How do you suggest a plan to a friend? What phrases do you use?",
+  ideas:["'Do you want to…?'","'How about…?'","'Are you free…?'"],
+  a1:"I usually say, 'Do you want to grab coffee this weekend?'",
+  a2:"When I suggest a plan, I usually say something like 'How about we meet for coffee on Saturday?' or 'Are you free this weekend?' I try to give a specific time and place so it's easy to answer. If my friend is busy, I ask when they are free instead."},
+ {lvl:'medium',em:'🔄',q:"Have you ever had to reschedule plans with a friend? What happened?",
+  ideas:["reason","how you told them","new plan"],
+  a1:"Yes, I had to reschedule because I was sick.",
+  a2:"Yes, last month I had to reschedule a dinner with a friend because I had to work late. I texted her the day before and apologised. We agreed to meet the following weekend instead. She was very understanding about it."},
+ {lvl:'medium',em:'✅',q:"How do you usually confirm a plan before meeting someone?",
+  ideas:["text the day before","check time/place","'See you then!'"],
+  a1:"I usually send a text the day before to confirm.",
+  a2:"I usually send a quick message the day before, just to confirm the time and place. Sometimes I also check if anything has changed. On the day itself, I might text 'See you at 6!' so we both feel sure. It helps avoid confusion or waiting around for nothing."},
+ {lvl:'medium',em:'😬',q:"What do you do if a friend cancels plans at the last minute?",
+  ideas:["how you feel","what you say","next step"],
+  a1:"I feel a little disappointed, but I understand.",
+  a2:"If a friend cancels at the last minute, I feel a bit disappointed, but I try to understand — things happen. I usually just say, 'No problem, let's plan another day.' Then we choose a new date together. I don't like to make a big deal out of it."},
+ {lvl:'opinion',em:'💬',q:"Is it more polite to cancel plans by text or by phone call? Why?",
+  ideas:["text = quick","call = more personal","compare"],
+  a1:"I think a phone call is more polite because it feels personal.",
+  a2:"In my opinion, a phone call is more polite when you cancel plans, because it shows more respect and effort. A text can feel a little cold, especially with close friends. However, for casual plans, a text is quick and convenient. It really depends on how close you are to the person."},
+ {lvl:'opinion',em:'⏰',q:"Do you think it's okay to be a little late for plans with friends? Why or why not?",
+  ideas:["depends on culture","how late","your habit"],
+  a1:"I think a few minutes late is okay, but not too long.",
+  a2:"I think being a few minutes late is usually okay, especially with close friends, but I don't like waiting more than fifteen minutes. In Vietnam, people are sometimes relaxed about time, but I still prefer to be punctual. If I know I'll be late, I always message to let my friend know in advance."},
+ {lvl:'opinion',em:'🌏',q:"How is making plans with friends different between Vietnamese culture and other cultures you know about?",
+  ideas:["formal vs casual","planning ahead vs spontaneous","compare with Vietnam"],
+  a1:"In Vietnam, plans are often made quickly, sometimes on the same day.",
+  a2:"In Vietnam, I think plans with friends are often quite casual and can be made on the same day. In some Western countries, I've heard that people plan meetups a week or more in advance. I think both styles have advantages — spontaneous plans are exciting, but planning ahead is less stressful. Personally, I enjoy a mix of both."},
+ {lvl:"easy",em:"👥",q:"How many friends do you usually meet at the same time?",
+  ideas:["just one", "two or three", "a big group"],
+  a1:"I usually meet just two or three friends, because it is easier to talk.",
+  a2:"I usually hang out with two or three friends. A big group is fun, but it is hard to choose a place and everyone talks at once. With a small group we can really catch up."},
+ {lvl:"easy",em:"☕",q:"Where do you and your friends usually meet in your city?",
+  ideas:["a coffee shop", "near my office", "by the lake"],
+  a1:"We usually meet at a small coffee shop near my office.",
+  a2:"We usually meet at a coffee shop near my office in the city centre. It is quiet in the afternoon, so we can talk for two hours. Sometimes we walk by the lake after that."},
+ {lvl:"easy",em:"🚕",q:"How do you usually travel to meet your friends?",
+  ideas:["by motorbike", "book a Grab", "walk there"],
+  a1:"I usually go by motorbike, but I book a Grab when it rains.",
+  a2:"Most of the time I ride my motorbike, because it is fast and cheap. If it rains, I book a Grab instead. When we meet near my flat, I just walk."},
+ {lvl:"medium",em:"📅",q:"How many days before do you usually make plans with friends?",
+  ideas:["a few days", "the same day", "a week ahead"],
+  a1:"I usually make plans two or three days before, so everyone can check their week.",
+  a2:"I normally make plans about three days before. My friends work late, so we need time to find a day when everyone is available. Sometimes we plan on the same day, but then half the group cannot come."},
+ {lvl:"medium",em:"💬",q:"How do you and your friends decide where to eat together?",
+  ideas:["send photos", "the group chat", "someone suggests"],
+  a1:"Someone suggests a place in our group chat, and the rest of us agree.",
+  a2:"Usually one person suggests a place in the group chat and sends a photo of the menu. Then we all reply 'sounds good' and that is it. If nobody decides, we just go for hot pot again."},
+ {lvl:"medium",em:"🎉",q:"Tell me about the last time you hung out with your friends.",
+  ideas:["where we went", "who came", "how long"],
+  a1:"Last Saturday I met three friends for coffee in the old quarter.",
+  a2:"Last Saturday I met three old classmates in the old quarter. We had coffee for two hours and then walked around the lake. We had not seen each other since Tet, so we had a lot to catch up on."},
+ {lvl:"medium",em:"🗓️",q:"How do you find a time when everyone in the group is available?",
+  ideas:["ask the group", "weekend evening", "check schedules"],
+  a1:"I ask in the group chat and choose the evening that works for most people.",
+  a2:"I usually put two or three options in the group chat and ask who is available. Then I choose the evening that suits most people, and I confirm it the day before. If almost everyone is busy, we reschedule for the next weekend."},
+ {lvl:"opinion",em:"⏰",q:"Is it better to plan early or to meet without planning?",
+  ideas:["easier to plan", "more relaxed", "depends on the group"],
+  a1:"I prefer planning early, because then nobody has to cancel at the last minute.",
+  a2:"I like to plan early, because people book the day and everyone shows up. But meeting without a plan is more relaxed, and sometimes the best evenings start that way. So it really depends on the group."},
+ {lvl:"opinion",em:"🔔",q:"Are group chats the best way to plan, or too confusing?",
+  ideas:["everyone sees it", "too many messages", "nobody decides"],
+  a1:"Group chats are useful, but there are often too many messages and nobody decides.",
+  a2:"I think a group chat is the fastest way, because everyone sees the plan at the same time. The problem is that people send jokes and the important message disappears. So one person should decide the time and confirm it clearly."},
+ {lvl:"opinion",em:"🏃",q:"Do adults meet friends less often than students do? Why?",
+  ideas:["work all week", "family time", "tired at night"],
+  a1:"Yes, I think adults meet less, because we work all week and feel tired.",
+  a2:"Adults definitely meet less often. At university we hung out almost every day, but now we work late and some friends have small children. We still catch up, but maybe once a month instead of once a week."}
 ];
 
 /* ---------- fluency starters ---------- */
 const STARTERS=[
- {f:"I try to protect my privacy by…",b:"I try to protect my privacy by using strong passwords and two-factor authentication."},
- {f:"One thing that worries me about social media is…",b:"One thing that worries me about social media is how much personal data it collects."},
- {f:"In my opinion, apps should…",b:"In my opinion, apps should ask for permission more clearly."},
- {f:"I spend too much time…",b:"I spend too much time scrolling through short videos before bed."},
- {f:"To reduce my screen time, I…",b:"To reduce my screen time, I turn off notifications after 9 p.m."},
- {f:"I don't mind sharing…, but I never share…",b:"I don't mind sharing my travel photos, but I never share my exact location."},
- {f:"If a company had a data breach, I would…",b:"If a company had a data breach, I would change my passwords immediately."},
- {f:"I agree that…, however…",b:"I agree that convenience is important, however privacy matters more to me."},
- {f:"A good way to balance privacy and convenience is…",b:"A good way to balance privacy and convenience is to check app permissions regularly."},
- {f:"For me, digital well-being means…",b:"For me, digital well-being means using technology without letting it control my mood."}
+ {f:"Are you free…?",b:"Are you free this Saturday afternoon?"},
+ {f:"How about…?",b:"How about we meet at the new café downtown?"},
+ {f:"Let's meet at…",b:"Let's meet at 7 pm outside the cinema."},
+ {f:"Does that work for you?",b:"I was thinking Friday evening — does that work for you?"},
+ {f:"Sounds good, but…",b:"Sounds good, but can we make it a bit later?"},
+ {f:"I'm sorry, I can't make it…",b:"I'm sorry, I can't make it on Saturday anymore."},
+ {f:"Can we reschedule…?",b:"Can we reschedule to next weekend instead?"},
+ {f:"I'll confirm by…",b:"I'll confirm by text tomorrow morning."},
+ {f:"See you then!",b:"Great, see you then at the coffee shop!"},
+ {f:"Let's catch up soon.",b:"It's been a while — let's catch up soon."}
 ];
 
 /* ---------- match game ---------- */
 const PAIRS=[
- {l:"data breach",r:"private information is stolen or leaked"},
- {l:"two-factor authentication",r:"an extra security step to confirm identity"},
- {l:"targeted ads",r:"ads chosen based on your online behaviour"},
- {l:"digital detox",r:"a break from using electronic devices"},
- {l:"oversharing",r:"giving too much personal information publicly"}
+ {l:"hang out",r:"spend relaxed time together"},
+ {l:"reschedule",r:"change the time of a plan"},
+ {l:"confirm",r:"say a plan is certain"},
+ {l:"show up",r:"arrive at a place"},
+ {l:"catch up",r:"meet and talk about recent news"}
 ];
 
 /* ---------- render questions ---------- */
@@ -397,10 +332,10 @@ document.getElementById('questions').innerHTML=QUESTIONS.map((it,i)=>`
    <div class="answer" onclick="event.stopPropagation()">
      <div class="q-idea"><b>💡 Ideas:</b> ${it.ideas.join(" · ")}</div>
      <div class="samples">
-       <button class="sample-btn" onclick="showSample(this)">▸ Short answer</button>
-       <div class="sample-text"><span class="lvl">Short (B1)</span><br>${it.a1}</div>
-       <button class="sample-btn" onclick="showSample(this)">▸ Extended answer</button>
-       <div class="sample-text"><span class="lvl">Extended (B1-B2)</span><br>${it.a2}</div>
+       <button type="button" class="sample-btn" onclick="showSample(this)">▸ Short answer</button>
+       <div class="sample-text"><span class="lvl">Short (A2)</span><br>${it.a1}</div>
+       <button type="button" class="sample-btn" onclick="showSample(this)">▸ Extended answer</button>
+       <div class="sample-text"><span class="lvl">Extended (A2+)</span><br>${it.a2}</div>
      </div>
    </div>
  </div>`).join('');
@@ -443,11 +378,13 @@ function updateProgress(){
   const pct=Math.round(done/all.length*100);
   document.getElementById('progress-bar').style.width=pct+'%';
   const t=document.getElementById('done-title'), m=document.getElementById('done-msg');
-  if(pct===100){t.textContent="🎉 Excellent work today!";m.textContent="You've completed the whole lesson. Try applying one privacy tip from today in your own apps this week!";}
-  else if(pct>=60){t.textContent="👏 Great progress!";m.textContent="Almost finished — keep up the great discussion!";}
+  if(pct===100){t.textContent="🎉 Excellent work today!";m.textContent="You've completed the whole lesson. Practise suggesting and confirming a real plan with a friend this week!";}
+  else if(pct>=60){t.textContent="👏 Great progress!";m.textContent="Almost finished — keep going!";}
   else{t.textContent="Keep going — you're doing well!";m.textContent="Tick the boxes above as you complete each part.";}
 }
 updateProgress();
 </script>
+<script id="els-keyboard-accessibility" src="../assets/lesson-keyboard.js"></script>
+<script id="els-speaking-practice" src="../assets/lesson-practice.js" data-lesson="Adults_M2_W17_A2plus" data-variant="extended" defer></script>
 </body>
 </html>
